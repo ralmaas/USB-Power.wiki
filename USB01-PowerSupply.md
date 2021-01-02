@@ -55,3 +55,6 @@ Here is a picture of the front-panel with Display Mode set to 2.![Front Panel](h
 
 ## View of the internals:
 ![Inside view...](https://github.com/ralmaas/USB-Power/blob/main/Pictures/picture.png)
+
+## Home Assistant Integration
+See separate page in this Wiki 
