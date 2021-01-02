@@ -67,7 +67,7 @@ cards:
 ## Something went wrong...
 As shown in the "PSU01 Amp" graph I reloaded the Wemos D1 **WITH** a charging load attached. This caused the initial calibration of the "0 mA" detection to fail [the device under charging was drawing some 300mA which the code set as baseline for 0mA] and when the load was removed it started to show some -300mA drawn!!!
 
-Lesson Learned: Check that NO load is attached to the Unit when new code is uploaded (and the program code is restarted)!!!!
+Lesson Learned: Check that NO load is attached to the Unit when new code is uploaded or the unit is connected to mains voltage.
 
 
 I could make a small change in the code:
