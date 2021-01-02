@@ -63,3 +63,8 @@ cards:
 ```
 ## The resulting page
 ![HASSIO](https://github.com/ralmaas/USB-Power/blob/main/Pictures/HASSIO.png)
+
+## Disclaimer:
+As shown in the "PSU01 Amp" graph I reloaded the Wemos D1 **WITH** a charging load attached. Thgis caused the initial calibration of the "0 mA" detection to fail and for one hour the graph display a negative value when the load was removed!!!
+
+Lesson Learned: Check that NO load is attached to the Unit when new code is uploaded (and the program code is restarted)!!!!
