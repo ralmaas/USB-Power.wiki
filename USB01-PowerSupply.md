@@ -52,3 +52,6 @@ Here is a picture of the front-panel with Display Mode set to 2.![Front Panel](h
 ## To be done
 * Enable all to work OK even if the WiFi is not available
 * Configure OTA in order to do a faster reconfiguration of the Wemos D1
+
+## View of the internals:
+![Inside view...](https://github.com/ralmaas/USB-Power/blob/main/Pictures/picture.png)
