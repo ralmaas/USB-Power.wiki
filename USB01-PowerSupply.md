@@ -13,6 +13,7 @@ Here is an overview of the project:
 In the final design I could not fit in the fifth USB connector, nor the banana plugs....
 
 Here is a screen-dump of the KiCAD schematics.
+![KiCAD schematics](https://github.com/ralmaas/USB-Power/blob/main/Pictures/Electronics.png)
 
 PS: I could have designed a PCB for mounting the different modules, but ended up (for now) just using a perf-board.
 ## How does it work ?
