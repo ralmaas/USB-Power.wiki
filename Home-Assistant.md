@@ -72,4 +72,4 @@ Lesson Learned: Check that NO load is attached to the Unit when new code is uplo
 
 I could make a small change in the code:
 
-I know that the readout of the ADC at no current drawn in my build is around 140. If the calibration routine, calibrateAmp(), called from the setup function is finding a calibration value of say 200 or more it could halt the program with a display message of "Remove Load and Restart".
+I know that the actual readout of the ADC at no current drawn in my build is around 140. If the calibration routine, calibrateAmp(), called from the setup function is finding a calibration value of say 200 or more it could halt the program with a display message of "Remove Load and Restart".
