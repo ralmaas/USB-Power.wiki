@@ -8,7 +8,7 @@ Requirements:
 * Set display mode using a small push-button or MQTT.
 
 Here is an overview of the project:
-[Schematics](https://github.com/ralmaas/USB-Power/blob/main/Pictures/schematics.png)
+![Schematics](https://github.com/ralmaas/USB-Power/blob/main/Pictures/schematics.png)
 
 In the final design I could not fit in the fifth USB connector, nor the banana plugs....
 
