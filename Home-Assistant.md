@@ -1,1 +1,62 @@
 # USB-Power - Home Assistant Integration
+Here is a short summary of how I integrated the USB-Power into my HASSIO-installation.
+
+## Sensor
+In the sensor/USB_Power.yaml file:
+
+```
+# PSU01
+# ========
+- platform: mqtt
+  name: "PSU01 Voltage"
+  unit_of_measurement: "V"
+  state_topic: "PSU01/voltage"
+- platform: mqtt
+  name: "PSU01 Amp"
+  unit_of_measurement: "mA"
+  state_topic: "PSU01/amp
+```
+
+## input_number
+In the configuration.yaml I have this:
+```
+input_number:
+  set_psu01_display:
+    name: PSU Display
+    icon: mdi:history
+    initial: 0
+    min: 0
+    max: 5
+    step: 1
+```
+## Automation
+In the file automation/USB_Power.yaml
+```
+- alias: Temp slider moved
+  trigger:
+    platform: state
+    entity_id: input_number.set_psu01_display
+  action:
+    service: mqtt.publish
+    data:
+      topic: 'PSU01/cmd'
+      retain: true
+      payload: "{{ states('input_number.set_psu01_display') | int }}"
+```
+## ui-lovelace
+In the ui-lovelace/usb.yaml I have:
+```
+cards:
+  - type: history-graph
+    title: "PSU-01: Last 12 hours"
+    hours_to_show: 12
+    entities:
+      - entity: sensor.psu01_amp
+      - entity: sensor.psu01_voltage
+
+  - type: entities
+    title: PSU01 Display Setting
+    show_header_toggle: false
+    entities:
+      - entity: input_number.set_psu01_display
+```
