@@ -24,6 +24,7 @@ input_number:
   set_psu01_display:
     name: PSU Display
     icon: mdi:history
+    mode: box
     initial: 0
     min: 0
     max: 5
@@ -60,3 +61,4 @@ cards:
     entities:
       - entity: input_number.set_psu01_display
 ```
+## The resulting page
