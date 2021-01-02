@@ -21,6 +21,7 @@ The ADC is configured in differential mode measuring the voltage from the ACS758
 At zero current the output will be 1/2 the supply voltage and this output is measured against a resistor divider (R3/R4) that will always be at 1/2 supply voltage.
 
 This voltage offset is then multiplied with a constant to get the actual mA readout.
+
 Input 2&3 are used to measure the output voltage using the resistor divider (R1/R2) to get the voltage within the resolution of the ADC.
 
 ## Wemos D1 program
@@ -28,6 +29,24 @@ The Arduino sketch is designed around the following flow:
 * Setup:
 * Configure the ADC using I2C
 * Configure the SSD1306 display using I2C
-* Perform a small initialization routine to 
+* Perform a small initialization routine to establish the "0mA" reference line. (The output of the ACS758 and the resistor-divider R3/R4 are not at the absolute same voltage readout).
+* Connect to the WiFi network
+* Connect to the MQTT server
 
+Next up is the loop with the following main functions:
+* Read out Voltage and Ampere
+* Based on the display mode set - display the information
+* Transmit MQTT data every 30 seconds
+* If the correct MQTT command is received change the display mode
+The display mode is one of six differnt modes:
+* 0 Show alternating voltage and mA on the screen
+* 1 Show a graph with max range of 500 mA
+* 2 Show a graph with max range of 1 A
+* 3 Show a graph with max range of 2 A
+* 4 Show a graph with max range of 5 A
+* 5 Show a graph with max range of 10 A
+The mode is selected either using the push-button or transmitting a MQTT command.
 
+## To be done
+* Enable all to work OK even if the WiFi is not available
+* Configure OTA in order to do a faster reconfiguration of the Wemos D1
