@@ -64,7 +64,12 @@ cards:
 ## The resulting page
 ![HASSIO](https://github.com/ralmaas/USB-Power/blob/main/Pictures/HASSIO.png)
 
-## Disclaimer:
-As shown in the "PSU01 Amp" graph I reloaded the Wemos D1 **WITH** a charging load attached. Thgis caused the initial calibration of the "0 mA" detection to fail and for one hour the graph display a negative value when the load was removed!!!
+## Something went wrong...
+As shown in the "PSU01 Amp" graph I reloaded the Wemos D1 **WITH** a charging load attached. This caused the initial calibration of the "0 mA" detection to fail [the device under charging was drawing some 300mA which the code set as baseline for 0mA] and when the load was removed it started to show some -300mA drawn!!!
 
 Lesson Learned: Check that NO load is attached to the Unit when new code is uploaded (and the program code is restarted)!!!!
+
+
+I could make a small change in the code:
+
+I know that the readout of the ADC at no current drawn in my build is around 140. If the calibration routine, calibrateAmp(), called from the setup function is finding a calibration value of say 200 or more it could halt the program with a display message of "Remove Load and Restart".
