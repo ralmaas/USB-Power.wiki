@@ -62,3 +62,4 @@ cards:
       - entity: input_number.set_psu01_display
 ```
 ## The resulting page
+![HASSIO](https://github.com/ralmaas/USB-Power/blob/main/Pictures/HASSIO.png)
