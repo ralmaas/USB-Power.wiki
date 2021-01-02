@@ -19,6 +19,7 @@ PS: I could have designed a PCB for mounting the different modules, but ended up
 The Wemos D1 is the main component in the design and it will configure the ADC to read data from the ACS758 Hall-sensor.
 The ADC is configured in differential mode measuring the voltage from the ACS758 indicating current consumption - 40 mV/Amp
 At zero current the output will be 1/2 the supply voltage and this output is measured against a resistor divider (R3/R4) that will always be at 1/2 supply voltage.
+
 This voltage offset is then multiplied with a constant to get the actual mA readout.
 Input 2&3 are used to measure the output voltage using the resistor divider (R1/R2) to get the voltage within the resolution of the ADC.
 
